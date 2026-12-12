@@ -24,6 +24,30 @@
           "value": "有理系数的碰撞参数。"
         }
       },
+      "review": {
+        "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+        "correspondence": {
+          "conclusion": "At rational quadratic coefficients the maximum gap is rational and is attained at one of the finite collision parameters in equation eleven.",
+          "correspondence": "The frozen target is the closed declaration ramseyRationalGapMaximum.",
+          "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+          "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+          "reviewer": "site-review-dVgBC8F8kD1YqRg-f6goXNQoZRmE9lzEMc9JTlX7We4",
+          "scope": "Lemma 2.4, page 4",
+          "source_statement": "Lemma 2.4. Let $u\\in\\mathbb{Q}$. Then $G_{p,M}(u)$ is rational, and the maximum in ( 6 ) is attained at one of the values $\\beta=\\frac{pm}{j-i}-u(i+j),\\qquad 0\\leq i<j<M,\\quad 0\\leq m<j-i.$"
+        },
+        "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+        "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+        "evidence": {
+          "audit_sha256": "ff8cc7a62e49678adaf170d64bace3fc60cf1fe1fcd0645eeb3ec61c6b1ac4f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ebc585a10092a526ffe1c383454746c4b217499198320495d6a6e66dd82fc46"
+        },
+        "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+        "preparer": "site-publication-3201d65064768515eabba38ef72330f90f17f645",
+        "reviewer": "site-review-dVgBC8F8kD1YqRg-f6goXNQoZRmE9lzEMc9JTlX7We4",
+        "source_sha256": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe",
+        "target_digest": "8a12d1861c4675fdd14ca945dce56317378612b2b4d585c9ae2064e78d2bed16"
+      },
       "source": {
         "authors": [
           "Hei Chun Leung",
@@ -35,7 +59,7 @@
         "revision": "3201d65064768515eabba38ef72330f90f17f645",
         "sha256": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a12d1861c4675fdd14ca945dce56317378612b2b4d585c9ae2064e78d2bed16"
     }
   }

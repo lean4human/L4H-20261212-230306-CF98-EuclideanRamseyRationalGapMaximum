@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 2.4. Let $u\\in\\mathbb{Q}$. Then $G_{p,M}(u)$ is rational, and the maximum in ( 6 ) is attained at one of the values $\\beta=\\frac{pm}{j-i}-u(i+j),\\qquad 0\\leq i<j<M,\\quad 0\\leq m<j-i.$",
+      "id": "source-claim",
+      "lean_fragment": "def ramseyRationalGapMaximum : Prop :=\n  ∀ p M : ℕ, 2 ≤ p → 2 ≤ M → ∀ u : ℚ,\n    (∃ g : ℚ, (g : ℝ) = ramseyMaxGap p M u) ∧\n    ∃ i j m : ℕ, i < j ∧ j < M ∧ m < j-i ∧\n      ramseyMaxGap p M u =\n        ramseyCircleGap p M u ((p : ℝ)*m/(j-i : ℕ) - (u : ℝ)*(i+j : ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3201d65064768515eabba38ef72330f90f17f645",
+  "reading": {
+    "en": {
+      "contribution": "The proposition freezes the stated conclusion and its applicable range.",
+      "credit": "The cited paper proves this statement using the methods at the given locator.",
+      "motivation": "Collision parameters for rational coefficients.",
+      "statement": "At rational quadratic coefficients the maximum gap is rational and is attained at one of the finite collision parameters in equation eleven.",
+      "title": "Collision parameters for rational coefficients"
+    },
+    "zh": {
+      "contribution": "固定原文结论及其适用范围。",
+      "credit": "原论文在所列位置给出陈述与证明。",
+      "motivation": "有理系数的碰撞参数。",
+      "statement": "二次项系数为有理数时，最大间隙也是有理数，并在公式十一的有限碰撞参数之一处取到。",
+      "title": "有理系数的碰撞参数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-230306-CF98-EuclideanRamseyRationalGapMaximum",
+  "review_scope": {
+    "boundary_cases": "Check positive dimensions and lengths and the endpoints included by each exact source definition.",
+    "correspondence": {
+      "conclusion": "At rational quadratic coefficients the maximum gap is rational and is attained at one of the finite collision parameters in equation eleven.",
+      "correspondence": "The frozen target is the closed declaration ramseyRationalGapMaximum.",
+      "definitions": "Progressions are indexed by their finite length. Squared spacings and circular gaps are those in the cited section.",
+      "hypotheses": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+      "reviewer": "site-review-dVgBC8F8kD1YqRg-f6goXNQoZRmE9lzEMc9JTlX7We4",
+      "scope": "Lemma 2.4, page 4",
+      "source_statement": "Lemma 2.4. Let $u\\in\\mathbb{Q}$. Then $G_{p,M}(u)$ is rational, and the maximum in ( 6 ) is attained at one of the values $\\beta=\\frac{pm}{j-i}-u(i+j),\\qquad 0\\leq i<j<M,\\quad 0\\leq m<j-i.$"
+    },
+    "dependencies": "The admitted Mathlib real, finite-set and Euclidean-space definitions.",
+    "domains": "Dimensions, lengths, coefficients and range restrictions are quantified explicitly in the proposition.",
+    "nonvacuity": "The paper specifies nonempty input ranges for the displayed proposition.",
+    "preparer": "site-publication-3201d65064768515eabba38ef72330f90f17f645",
+    "reviewer": "site-review-dVgBC8F8kD1YqRg-f6goXNQoZRmE9lzEMc9JTlX7We4",
+    "source_sha256": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe",
+    "target_digest": "8a12d1861c4675fdd14ca945dce56317378612b2b4d585c9ae2064e78d2bed16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hei Chun Leung",
+      "Chi Hoi Yip"
+    ],
+    "locator": "Lemma 2.4, page 4",
+    "path": "README.md",
+    "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+    "revision": "3201d65064768515eabba38ef72330f90f17f645",
+    "sha256": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe"
+  },
+  "source_digest": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe",
+  "sources": {
+    "README.md": {
+      "sha256": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def ramseyResidue (p x : ℝ) : ℝ := x - (⌊x/p⌋ : ℝ) * p\n\nnoncomputable def ramseyCircleGap (p : ℝ) (m : ℕ) (u β : ℝ) : ℝ := by\n  classical\n  let xs := ((Finset.range m).image fun k =>\n    ramseyResidue p (-u*(k : ℝ)^2-β*k)).sort (· ≤ ·)\n  let adjacent := (xs.zip xs.tail).map (fun pair => pair.2-pair.1)\n  exact (adjacent ++ [p + xs.headD 0 - xs.getLastD 0]).foldl max 0\n\nnoncomputable def ramseyMaxGap (p : ℝ) (m : ℕ) (u : ℝ) : ℝ :=\n  sSup (Set.range fun β : ℝ => ramseyCircleGap p m u β)\n\ndef ramseyRationalGapMaximum : Prop :=\n  ∀ p M : ℕ, 2 ≤ p → 2 ≤ M → ∀ u : ℚ,\n    (∃ g : ℚ, (g : ℝ) = ramseyMaxGap p M u) ∧\n    ∃ i j m : ℕ, i < j ∧ j < M ∧ m < j-i ∧\n      ramseyMaxGap p M u =\n        ramseyCircleGap p M u ((p : ℝ)*m/(j-i : ℕ) - (u : ℝ)*(i+j : ℕ))\n\ndef wishpool_target_prop : Prop :=\n  ramseyRationalGapMaximum\n",
+    "state": "preparing",
+    "target_digest": "8a12d1861c4675fdd14ca945dce56317378612b2b4d585c9ae2064e78d2bed16"
+  },
+  "target_id": "proposition"
+}

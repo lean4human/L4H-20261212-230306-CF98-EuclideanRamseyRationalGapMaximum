@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length two the pair of indices is zero and one with turn zero. The calculated linear coefficient makes the two points coincide.",
+      "clause": "source-claim",
+      "conclusion": "The maximal gap equals a rational and is attained at a member of the finite collision family.",
+      "definitions": "Each candidate uses the positive difference of two sample indices as denominator, and the maximizing gap is taken on the real circle.",
+      "dependencies": "The rational embedding into the reals, floor reduction, sorted gaps and a finite collision index family model the calculation.",
+      "hypotheses": "The indices satisfy strict ordering and lie below the sample length. The turn index is strictly below their positive difference.",
+      "nonvacuity": "For length two and quadratic coefficient zero, the linear coefficient zero is in the candidate set and gives a full-circle gap.",
+      "quantifiers": "The modulus and length are natural integers at least two and the quadratic coefficient is rational. The value and candidate indices are existential.",
+      "scope_and_credit": "Leung and Yip give the collision formula and the rationality conclusion in Lemma 2.4. The two conclusions are both retained.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ebc585a10092a526ffe1c383454746c4b217499198320495d6a6e66dd82fc46",
+  "repository": "lean4human/L4H-20261212-230306-CF98-EuclideanRamseyRationalGapMaximum",
+  "reviewer_operation": "site-review-dVgBC8F8kD1YqRg-f6goXNQoZRmE9lzEMc9JTlX7We4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 4 Lemma 2.4 and equation 11 specify precisely the index bounds and collision candidates. The Lean target separately records rationality of the result.",
+  "source_digest": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe",
+  "target_id": "proposition"
+}
