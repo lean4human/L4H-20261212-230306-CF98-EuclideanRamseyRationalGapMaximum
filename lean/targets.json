@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-230306-CF98-EuclideanRamseyRationalGapMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "At rational quadratic coefficients the maximum gap is rational and is attained at one of the finite collision parameters in equation eleven.",
+          "title": "Collision parameters for rational coefficients",
+          "value": "Collision parameters for rational coefficients."
+        },
+        "zh": {
+          "statement": "二次项系数为有理数时，最大间隙也是有理数，并在公式十一的有限碰撞参数之一处取到。",
+          "title": "有理系数的碰撞参数",
+          "value": "有理系数的碰撞参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hei Chun Leung",
+          "Chi Hoi Yip"
+        ],
+        "locator": "Lemma 2.4, page 4",
+        "path": "README.md",
+        "prior_credit": "The cited paper proves this statement using the methods at the given locator.",
+        "revision": "3201d65064768515eabba38ef72330f90f17f645",
+        "sha256": "b61da01fca90af939d0d58469f28decc7bebba1e9270f1a503057bbb24ae6fbe"
+      },
+      "state": "preparing",
+      "target_digest": "8a12d1861c4675fdd14ca945dce56317378612b2b4d585c9ae2064e78d2bed16"
+    }
+  }
 }
